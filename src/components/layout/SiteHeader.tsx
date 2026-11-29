@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useBookmarks } from "@/lib/bookmarks";
 import { Heart } from "lucide-react";
 
 const NAV_LINKS = [
@@ -46,6 +47,8 @@ const NAV_LINKS = [
  */
 export function SiteHeader() {
   const pathname = usePathname();
+  const { bookmarks, isLoaded } = useBookmarks();
+  const savedCount = isLoaded ? bookmarks.length : 0;
   const isSaved = pathname.startsWith("/saved");
 
   return (
@@ -127,6 +130,17 @@ export function SiteHeader() {
             className={isSaved ? "fill-forest-dark text-forest-dark" : "text-antique-gold-light"}
           />
           <span className="hidden lg:inline">Saved</span>
+          {savedCount > 0 && (
+            <span
+              className={`inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold leading-none ${
+                isSaved
+                  ? "bg-forest-dark text-white"
+                  : "bg-antique-gold text-forest-dark"
+              }`}
+            >
+              {savedCount}
+            </span>
+          )}
         </Link>
       </div>
     </header>

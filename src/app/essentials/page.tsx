@@ -1,3 +1,5 @@
+import { PackingChecklist } from "@/components/essentials/PackingChecklist";
+import { PrivateTripNotes } from "@/components/essentials/PrivateTripNotes";
 import {
   CloudRain,
   ExternalLink,
@@ -179,6 +181,8 @@ export default function EssentialsPage() {
                 </p>
               </div>
             </section>
+
+            <PackingChecklist />
           </div>
 
           {/* Right Practical Column */}
@@ -264,18 +268,8 @@ export default function EssentialsPage() {
               </p>
             </section>
 
-            {/* Accompanying Host Notice */}
-            <section className="bg-white rounded-card p-5 border border-line/90 shadow-card space-y-1.5 text-center">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                Your Accompanying Host
-              </span>
-              <p className="font-serif text-lg font-semibold text-ink">
-                Direct Host Contact: Shared Privately
-              </p>
-              <p className="text-xs text-muted leading-relaxed">
-                Direct phone and WhatsApp numbers are omitted publicly and provided directly to you before arrival.
-              </p>
-            </section>
+            {/* Private Local Trip Logistics & Host Notes */}
+            <PrivateTripNotes />
           </aside>
         </div>
       </div>

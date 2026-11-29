@@ -4,12 +4,17 @@ import { places } from "@/content/places";
 import { sources } from "@/content/sources";
 import { mediaRecords } from "@/content/media";
 import { getAppleMapsUrl, getGoogleMapsUrl } from "@/lib/navigation";
+import { formatTourDate } from "@/lib/dates";
+import { formatPartOfDay, getPlaceSchedule } from "@/lib/itinerary";
 import { formatPlaceTag, isRavanaPlace } from "@/lib/tags";
 import { HeroFrame } from "@/components/common/HeroFrame";
 import { Badge } from "@/components/common/Badge";
 import { SaveButton } from "@/components/place/SaveButton";
+import { PlaceGalleryLightbox } from "@/components/place/PlaceGalleryLightbox";
 import {
+  ArrowRight,
   BookOpen,
+  Calendar,
   Camera,
   CheckCircle,
   ChevronLeft,
@@ -42,24 +47,32 @@ export default async function PlaceDetailPage({ params }: PlacePageProps) {
   }
 
   const heroMedia = place.heroMediaId ? mediaRecords[place.heroMediaId] : null;
+  const galleryMedia = place.galleryMediaIds
+    .map((id) => mediaRecords[id])
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
   const isRavanaTrail = isRavanaPlace(place.tags);
   const relevantSources = sources.filter((s) => place.sourceIds.includes(s.id));
+  const scheduledOccurrences = getPlaceSchedule(place.id);
   const googleMapsUrl = getGoogleMapsUrl(place.mapQuery, place.latitude, place.longitude);
   const appleMapsUrl = getAppleMapsUrl(place.mapQuery, place.latitude, place.longitude);
 
   return (
     <div className="bg-ivory">
-      {/* Mobile-only context bar */}
-      <header className="md:hidden sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-line/70 px-4 py-2.5">
-        <div className="max-w-lg mx-auto flex items-center justify-between">
+      {/* Unified Botanical Emerald mobile back bar */}
+      <header className="md:hidden sticky top-0 z-40 relative bg-gradient-to-r from-forest-dark via-forest-deep to-[#134E41] text-white shadow-[0_8px_24px_-10px_rgba(9,30,26,0.5)]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-antique-gold/15 via-antique-gold/75 to-antique-gold/15"
+        />
+        <div className="max-w-lg mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
           <Link
             href="/explore"
-            className="tap-row inline-flex items-center gap-1 text-xs font-semibold text-forest hover:text-forest-deep"
+            className="tap-row inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
           >
-            <ChevronLeft size={16} />
+            <ChevronLeft size={15} />
             <span>Explore All</span>
           </Link>
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
+          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-antique-gold-light">
             Destination Guide
           </span>
         </div>
@@ -162,6 +175,33 @@ export default async function PlaceDetailPage({ params }: PlacePageProps) {
           )}
         </div>
 
+        {/* Itinerary Cross-Links */}
+        {scheduledOccurrences.length > 0 && (
+          <section
+            aria-label="Scheduled itinerary dates"
+            className="flex flex-wrap items-center gap-2.5"
+          >
+            {scheduledOccurrences.map(({ day, stop }) => (
+              <Link
+                key={`${day.date}-${stop.id}`}
+                href={`/day/${day.date}`}
+                className="tap-row group inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border border-line hover:border-forest/40 shadow-sm text-xs transition-all"
+              >
+                <Calendar size={14} className="text-antique-gold-dark shrink-0" />
+                <span className="font-semibold text-ink">
+                  Scheduled Day {day.dayNumber} · {formatTourDate(day.date)}
+                </span>
+                <span className="text-muted">({formatPartOfDay(stop.approximatePartOfDay)})</span>
+                <Badge type={stop.priority} />
+                <ArrowRight
+                  size={13}
+                  className="text-forest transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+            ))}
+          </section>
+        )}
+
         {/* Two-Column Editorial Reading & Practical Guide */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Primary Reading Column */}
@@ -196,6 +236,9 @@ export default async function PlaceDetailPage({ params }: PlacePageProps) {
                 <p className="text-ink/80">{place.overview}</p>
               </div>
             </section>
+
+            {/* Interactive Visual Gallery & Lightbox */}
+            <PlaceGalleryLightbox mediaItems={galleryMedia} placeTitle={place.title} />
 
             {/* Highlights */}
             {place.highlights.length > 0 && (
