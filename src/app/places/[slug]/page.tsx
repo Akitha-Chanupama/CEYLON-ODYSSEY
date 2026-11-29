@@ -10,6 +10,7 @@ import { formatPlaceTag, isRavanaPlace } from "@/lib/tags";
 import { HeroFrame } from "@/components/common/HeroFrame";
 import { Badge } from "@/components/common/Badge";
 import { SaveButton } from "@/components/place/SaveButton";
+import { PlaceGalleryLightbox } from "@/components/place/PlaceGalleryLightbox";
 import {
   ArrowRight,
   BookOpen,
@@ -46,6 +47,9 @@ export default async function PlaceDetailPage({ params }: PlacePageProps) {
   }
 
   const heroMedia = place.heroMediaId ? mediaRecords[place.heroMediaId] : null;
+  const galleryMedia = place.galleryMediaIds
+    .map((id) => mediaRecords[id])
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
   const isRavanaTrail = isRavanaPlace(place.tags);
   const relevantSources = sources.filter((s) => place.sourceIds.includes(s.id));
   const scheduledOccurrences = getPlaceSchedule(place.id);
@@ -232,6 +236,9 @@ export default async function PlaceDetailPage({ params }: PlacePageProps) {
                 <p className="text-ink/80">{place.overview}</p>
               </div>
             </section>
+
+            {/* Interactive Visual Gallery & Lightbox */}
+            <PlaceGalleryLightbox mediaItems={galleryMedia} placeTitle={place.title} />
 
             {/* Highlights */}
             {place.highlights.length > 0 && (

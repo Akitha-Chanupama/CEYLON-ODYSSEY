@@ -170,13 +170,16 @@ describe("Ceylon Odyssey Acceptance Tests", () => {
   // UT-13: Local verified media records & attribution
   test("UT-13: Every media record uses local asset path with complete licensing metadata", () => {
     const records = Object.values(mediaRecords);
-    assert.equal(records.length, 19);
+    assert.equal(records.length, 25);
     for (const m of records) {
       assert.ok(m.src.startsWith("/images/places/"), `${m.id} must use local /images/places/ asset`);
       assert.ok(m.credit.length > 0, `${m.id} must have photographer credit`);
       assert.ok(m.license.length > 0, `${m.id} must have license`);
       assert.ok(m.creditUrl && m.creditUrl.startsWith("https://commons.wikimedia.org/"), `${m.id} must link to Commons source`);
     }
+    assert.ok(places["sigiriya-rock-fortress"].galleryMediaIds.length >= 2);
+    assert.ok(places["seetha-amman-kovil"].galleryMediaIds.length >= 2);
+    assert.ok(places["galle-fort"].galleryMediaIds.length >= 2);
   });
 
   // UT-14: Tag formatter & Ravana Trail classifier

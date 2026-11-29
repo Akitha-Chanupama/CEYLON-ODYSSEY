@@ -1,4 +1,4 @@
-const CACHE_NAME = "ceylon-odyssey-offline-v1";
+const CACHE_NAME = "ceylon-odyssey-offline-v2";
 
 const PRECACHE_URLS = [
   "/",
@@ -40,6 +40,12 @@ const PRECACHE_URLS = [
   "/images/places/rumassala-hill-hero.jpg",
   "/images/places/unawatuna-coast-hero.jpg",
   "/images/places/galle-fort-hero.jpg",
+  "/images/places/sigiriya-paws.jpg",
+  "/images/places/dambulla-murals.jpg",
+  "/images/places/temple-of-tooth-gallery.jpg",
+  "/images/places/seetha-amman-gallery.jpg",
+  "/images/places/nine-arch-vista.jpg",
+  "/images/places/galle-fort-streets.jpg",
 ];
 
 self.addEventListener("install", (event) => {

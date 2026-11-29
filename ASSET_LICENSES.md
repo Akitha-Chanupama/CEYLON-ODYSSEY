@@ -27,6 +27,12 @@ All photographic assets incorporated into **Discover Sri Lanka — Our Island Jo
 | `rumassala-hill-hero` | Rumassala Japanese Peace Pagoda | 1200×583 | CC BY-SA 4.0 | MHFAfra | https://commons.wikimedia.org/wiki/File:Japanese_peace_pagoda_in_Rumassala,Unawatuna.jpg |
 | `unawatuna-coast-hero` | Unawatuna Beach crescent bay | 1200×820 | CC BY-SA 3.0 | Bernard Gagnon | https://commons.wikimedia.org/wiki/File:Unawatuna.jpg |
 | `galle-fort-hero` | Galle Fort Lighthouse & sea walls | 1200×800 | CC BY-SA 4.0 | Samal Nadeeshan | https://commons.wikimedia.org/wiki/File:Lighthouse_Galle,_Sri_Lanka.jpg |
+| `sigiriya-paws` | Sigiriya Lion Terrace paws staircase | 960×720 | CC BY 2.0 | shankar s. | https://commons.wikimedia.org/wiki/File:Sigiriya_%27lion_paws%27_(7567477194).jpg |
+| `dambulla-murals` | Dambulla Cave Temple ceiling murals & statues | 960×707 | CC BY 4.0 | Philip Nalangan | https://commons.wikimedia.org/wiki/File:Buddha_Dambulla_3.jpg |
+| `temple-of-tooth-gallery` | Sri Dalada Maligawa carved sanctuary beams & flags | 960×720 | CC BY-SA 4.0 | Yercaud-elango | https://commons.wikimedia.org/wiki/File:Sri_Dalada_Maligawa-7-kandy-Sri_Lanka.jpg |
+| `seetha-amman-gallery` | Seetha Amman Kovil gilded terracotta shrines & hills | 960×720 | CC BY-SA 4.0 | Yercaud-elango | https://commons.wikimedia.org/wiki/File:Seetha_amman_temple-1-seetha_eliya-nuwara_eliya-Sri_lanka.jpg |
+| `nine-arch-vista` | Train crossing Demodara Nine Arch Bridge | 960×640 | Free Art License (FAL 1.3) | A.Savin | https://commons.wikimedia.org/wiki/File:SL_Demodara_near_Ella_asv2020-01_img03.jpg |
+| `galle-fort-streets` | Colonnaded Dutch colonial lane inside Galle Fort | 1280×960 | CC BY 2.0 | shankar s. | https://commons.wikimedia.org/wiki/File:Dutch_buildings_in_Galle_Fort_(7567626330).jpg |
 
 ---
 
