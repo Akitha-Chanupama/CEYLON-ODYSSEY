@@ -45,17 +45,21 @@ export default async function DayDetailPage({ params }: DayPageProps) {
 
   return (
     <div className="bg-ivory">
-      {/* Mobile-only context bar */}
-      <header className="md:hidden sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-line/70 px-4 py-2.5">
-        <div className="max-w-lg mx-auto flex items-center justify-between">
+      {/* Unified Botanical Emerald mobile back bar */}
+      <header className="md:hidden sticky top-0 z-40 relative bg-gradient-to-r from-forest-dark via-forest-deep to-[#134E41] text-white shadow-[0_8px_24px_-10px_rgba(9,30,26,0.5)]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-antique-gold/15 via-antique-gold/75 to-antique-gold/15"
+        />
+        <div className="max-w-lg mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
           <Link
             href="/journey"
-            className="tap-row inline-flex items-center gap-1 text-xs font-semibold text-forest hover:text-forest-deep"
+            className="tap-row inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
           >
-            <ChevronLeft size={16} />
+            <ChevronLeft size={15} />
             <span>All 7 Days</span>
           </Link>
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-antique-gold-dark">
+          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-antique-gold-light">
             Day {currentDay.dayNumber} of 7
           </span>
         </div>

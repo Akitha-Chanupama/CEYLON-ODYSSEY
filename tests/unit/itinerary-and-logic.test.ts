@@ -13,6 +13,7 @@ import {
 } from "../../src/lib/dates";
 import { getGoogleMapsUrl, getAppleMapsUrl } from "../../src/lib/navigation";
 import { formatPlaceTag, isRavanaPlace } from "../../src/lib/tags";
+import { getPlaceSchedule } from "../../src/lib/itinerary";
 import { ISODate } from "../../src/types";
 
 describe("Ceylon Odyssey Acceptance Tests", () => {
@@ -185,6 +186,20 @@ describe("Ceylon Odyssey Acceptance Tests", () => {
     assert.equal(formatPlaceTag("CUSTOM_TAG"), "Custom Tag");
     assert.equal(isRavanaPlace(["HERITAGE", "RAMAYANA_TRADITION"]), true);
     assert.equal(isRavanaPlace(["HERITAGE", "UNESCO"]), false);
+  });
+
+  // UT-15: Place-to-day schedule reverse lookup
+  test("UT-15: Cross-links destinations cleanly to their scheduled itinerary days", () => {
+    const seethaSchedule = getPlaceSchedule("seetha-amman-kovil");
+    assert.equal(seethaSchedule.length, 1);
+    assert.equal(seethaSchedule[0].day.dayNumber, 5);
+    assert.equal(seethaSchedule[0].day.date, "2026-12-25");
+
+    const airportSchedule = getPlaceSchedule("bandaranaike-international-airport");
+    assert.deepEqual(
+      airportSchedule.map((entry) => entry.day.dayNumber),
+      [1, 7]
+    );
   });
 });
 
