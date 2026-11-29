@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useBookmarks } from "@/lib/bookmarks";
 import { Heart, Info, Map, Menu, Sparkles, X } from "lucide-react";
 
 const QUICK_MENU_ITEMS = [
@@ -39,6 +40,8 @@ const QUICK_MENU_ITEMS = [
 export function MobileHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { bookmarks, isLoaded } = useBookmarks();
+  const savedCount = isLoaded ? bookmarks.length : 0;
 
   useEffect(() => {
     setMenuOpen(false);
@@ -158,10 +161,17 @@ export function MobileHeader() {
                     >
                       <Icon size={16} />
                     </span>
-                    <div className="min-w-0">
-                      <span className="block text-sm font-semibold leading-tight text-white">
-                        {item.label}
-                      </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="block text-sm font-semibold leading-tight text-white">
+                          {item.label}
+                        </span>
+                        {item.href === "/saved" && savedCount > 0 && (
+                          <span className="px-2 py-0.5 rounded-full bg-antique-gold text-forest-dark text-[10px] font-bold">
+                            {savedCount}
+                          </span>
+                        )}
+                      </div>
                       <span className="block text-[11px] text-white/70 mt-0.5 truncate">
                         {item.description}
                       </span>

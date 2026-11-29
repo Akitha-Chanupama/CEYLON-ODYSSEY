@@ -5,6 +5,7 @@ import Link from "next/link";
 import { HeroFrame } from "@/components/common/HeroFrame";
 import { Badge } from "@/components/common/Badge";
 import { StopTimeline } from "@/components/itinerary/StopTimeline";
+import { JourneyProgressCard } from "@/components/itinerary/JourneyProgressCard";
 import { PlaceCard } from "@/components/common/PlaceCard";
 import { days } from "@/content/days";
 import { places } from "@/content/places";
@@ -166,8 +167,10 @@ export default function TodayPage() {
             />
           </section>
 
-          {/* Companion Column: First Stop Spotlight, Advisories & Practical Notes */}
+          {/* Companion Column: Progress, First Stop Spotlight, Advisories & Practical Notes */}
           <aside className="lg:col-span-4 space-y-5">
+            <JourneyProgressCard days={days} compact />
+
             {currentDay.estimatedRoadTransfer && (
               <div className="rounded-card bg-warning-bg/85 p-4 border border-[#EED7B0] flex items-start gap-3 text-xs text-warning-text leading-relaxed shadow-sm">
                 <AlertTriangle size={17} className="shrink-0 mt-0.5 text-antique-gold-dark" />

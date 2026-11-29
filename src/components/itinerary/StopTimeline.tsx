@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MediaRecord, PlaceRecord, TripStop } from "@/types";
 import { Badge } from "@/components/common/Badge";
 import { PlaceImage } from "@/components/common/PlaceImage";
+import { StopProgressButton } from "@/components/itinerary/StopProgressButton";
 import { isRavanaPlace } from "@/lib/tags";
 import { getAppleMapsUrl, getGoogleMapsUrl } from "@/lib/navigation";
 import { ArrowRight, Clock, ExternalLink, MapPin, Navigation, Sparkles } from "lucide-react";
@@ -142,13 +143,16 @@ export function StopTimeline({
               )}
 
               <div className="pt-2.5 border-t border-line/65 flex flex-wrap items-center justify-between gap-2">
-                <Link
-                  href={`/places/${place.slug}`}
-                  className="tap-row inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:text-forest-deep transition-colors"
-                >
-                  <span>Read Story &amp; Etiquette</span>
-                  <ArrowRight size={14} />
-                </Link>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Link
+                    href={`/places/${place.slug}`}
+                    className="tap-row inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:text-forest-deep transition-colors"
+                  >
+                    <span>Read Story &amp; Etiquette</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                  <StopProgressButton stopId={stop.id} placeTitle={place.title} />
+                </div>
 
                 <div className="flex items-center gap-2">
                   <a

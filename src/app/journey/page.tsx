@@ -5,6 +5,7 @@ import { mediaRecords } from "@/content/media";
 import { formatTourDate } from "@/lib/dates";
 import { PlaceImage } from "@/components/common/PlaceImage";
 import { Badge } from "@/components/common/Badge";
+import { JourneyProgressCard } from "@/components/itinerary/JourneyProgressCard";
 import {
   AlertTriangle,
   ArrowRight,
@@ -60,6 +61,8 @@ export default function JourneyPage() {
               Katunayake → Sigiriya &amp; Dambulla → Kandy → Ramboda &amp; Nuwara Eliya → Ella → Unawatuna Coast
             </span>
           </div>
+
+          <JourneyProgressCard days={days} />
         </header>
 
         {/* 7-Day Grid + Closing Companion Card (balanced 2x4 desktop grid) */}
