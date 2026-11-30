@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useBookmarks } from "@/lib/bookmarks";
+import { BrandLogo } from "@/components/common/BrandLogo";
 import { Heart } from "lucide-react";
 
 const NAV_LINKS = [
@@ -61,27 +62,7 @@ export function SiteHeader() {
 
       <div className="app-container h-[68px] flex items-center justify-between gap-4">
         <Link href="/" className="tap-row flex items-center gap-3 shrink-0 group">
-          <span
-            aria-hidden="true"
-            className="w-10 h-10 rounded-full bg-white/10 border border-antique-gold/55 shadow-inner flex items-center justify-center shrink-0 group-hover:bg-white/15 transition-colors"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="w-5 h-5 text-antique-gold-light"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <circle cx="12" cy="12" r="8.5" strokeOpacity="0.6" />
-              <path
-                d="M12 2.5 L14.1 9.9 L21.5 12 L14.1 14.1 L12 21.5 L9.9 14.1 L2.5 12 L9.9 9.9 Z"
-                fill="currentColor"
-                fillOpacity="0.22"
-                strokeLinejoin="round"
-              />
-              <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
-            </svg>
-          </span>
+          <BrandLogo size={40} priority />
 
           <div>
             <span className="block font-serif text-[21px] font-semibold text-white leading-none tracking-tight">

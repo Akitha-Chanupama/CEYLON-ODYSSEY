@@ -1,4 +1,4 @@
-const CACHE_NAME = "ceylon-odyssey-offline-v2";
+const CACHE_NAME = "ceylon-odyssey-offline-v3";
 
 const PRECACHE_URLS = [
   "/",
@@ -17,7 +17,10 @@ const PRECACHE_URLS = [
   "/day/2026-12-26",
   "/day/2026-12-27",
   "/manifest.webmanifest",
-  "/icon.svg",
+  "/logo.png",
+  "/favicon.ico",
+  "/favicon-32x32.png",
+  "/favicon-96x96.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/apple-touch-icon.png",
