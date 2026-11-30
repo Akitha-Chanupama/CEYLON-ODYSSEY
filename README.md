@@ -1,4 +1,4 @@
-# Discover Sri Lanka — Our Island Journey (Ceylon Odyssey)
+# Discover Sri Lanka - Our Island Journey (Ceylon Odyssey)
 
 A bespoke, mobile-first travel companion designed for two international guests and their local host traveling through Sri Lanka from **21–27 December 2026** (Asia/Colombo timezone).
 
